@@ -44,6 +44,8 @@ def _fetch(product: str, date_range: DateRange, **extra_params: str) -> pd.DataF
         "product": product,
         "datum": DATUM,
         "time_zone": TIME_ZONE,
+        # Metric units throughout, so a water-level value and a wind
+        # speed value are never silently in different unit systems.
         "units": "metric",
         "format": "json",
         "begin_date": date_range.start,
@@ -54,9 +56,13 @@ def _fetch(product: str, date_range: DateRange, **extra_params: str) -> pd.DataF
     response.raise_for_status()
     payload = response.json()
 
+    # NOAA returns HTTP 200 even on a bad request; errors show up inside
+    # the JSON body instead of as a non-2xx status code.
     if "error" in payload:
         raise ValueError(f"NOAA API error for product={product!r}: {payload['error']}")
 
+    # "data" is the key for observations, "predictions" for forecasts/
+    # harmonic predictions. Exactly one of the two will be present.
     rows = payload.get("data") or payload.get("predictions") or []
     return pd.DataFrame(rows)
 
@@ -71,4 +77,7 @@ def fetch_harmonic_prediction(date_range: DateRange) -> pd.DataFrame:
 
     This is the Step 3 baseline: everything the model is judged against.
     """
+    # interval="h" asks for hourly points. Without it NOAA defaults to
+    # 6-minute predictions, which won't line up with the hourly
+    # observations used elsewhere in the project.
     return _fetch("predictions", date_range, interval="h")

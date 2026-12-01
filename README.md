@@ -60,6 +60,17 @@ Open `notebooks/00_pull_data.ipynb` directly in Colab or Kaggle. The
 first cell installs this package from GitHub, so no local setup is
 required.
 
+### Which one to use
+
+The model work in this POC (linear regression, gradient boosting) runs
+fine on a laptop CPU — no GPU needed. Local VS Code is the primary way
+to work on this repo: it matches the test suite, linting, and CI setup
+below. Colab/Kaggle are there for zero-setup sharing, and become the
+better choice if a later project in the trilogy needs a free GPU (deep
+learning, computer vision). Either way, pulling data requires open
+internet access to NOAA's API — it will not run inside a
+network-restricted sandbox.
+
 ## Code style
 
 Python, PEP 8. Four tools enforce it, pinned in `pyproject.toml` under
