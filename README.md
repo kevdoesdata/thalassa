@@ -2,25 +2,26 @@
 
 An open attempt to forecast water level at one NOAA tide gauge —
 **Virginia Key, FL (station 8723214)** — and see whether a simple model
-that learns from weather can beat NOAA's plain harmonic tide prediction.
+that learns from weather beats NOAA's plain harmonic tide prediction.
 
 **This is experimental research, not an official flood warning.**
 Do not use it to make safety decisions. For official alerts, use NOAA/NWS.
 
 ## Goal
 
-Show, in public and on a four-week clock, whether a simple residual
-model forecasts water level more accurately than NOAA's harmonic
-prediction alone. Success is an honest scorecard, not a win — a
-negative result is still a publishable result.
+Show, in public, over four weeks, whether a simple residual model
+forecasts water level more accurately than NOAA's harmonic prediction
+alone. A negative result gets published too.
 
-The full gated plan, with every step, time estimate, and cut order, is
-in [`docs/poc-plan.md`](docs/poc-plan.md).
+The full gated plan — every step, time estimate, and cut order — is in
+[`docs/poc-plan.md`](docs/poc-plan.md).
 
 ## Status
 
-Week 0 of 4. Station chosen. Baseline not yet built. See
-[`MISTAKES.md`](MISTAKES.md) for the running honest log.
+Week 1 of 4. Repo scaffolded and pushed. Station chosen (Virginia Key).
+Next: pull real gauge data and NOAA's harmonic predictions, plot them,
+log any gaps (Step 2). See [`MISTAKES.md`](MISTAKES.md) for the running
+log of what went wrong.
 
 ## Project layout
 
@@ -33,10 +34,8 @@ scorecard/        Generated charts and scorecard tables.
 docs/             The gated POC plan and other write-ups.
 ```
 
-Exploration happens in notebooks. Once something there is settled, it
-gets promoted into `src/thalassa` with a test — notebooks are for
-figuring things out, not where the project's logic should permanently
-live.
+Exploration happens in notebooks. Once something there works, it moves
+into `src/thalassa` with a test.
 
 ## Running it
 
@@ -52,20 +51,19 @@ pytest
 ### In Colab or Kaggle
 
 Open `notebooks/00_pull_data.ipynb` directly in Colab or Kaggle — the
-first cell installs this package straight from GitHub, so no local
-setup is required. See the notebook's own first cell for details.
+first cell installs this package from GitHub, so no local setup is
+required.
 
 ## Code style
 
-Python, PEP 8, enforced rather than just hoped for:
+Python, PEP 8. Four tools enforce it, pinned in `pyproject.toml` under
+`[project.optional-dependencies].dev` and run in CI on every push (see
+`.github/workflows/ci.yml`):
 
-- **ruff** for linting + import sorting (`ruff check .`)
+- **ruff** for linting and import sorting (`ruff check .`)
 - **black** for formatting (`black .`)
 - **mypy** for type checking (`mypy src`)
 - **pytest** for tests, with coverage (`pytest`)
-
-All three are pinned in `pyproject.toml` under `[project.optional-dependencies].dev`,
-and run in CI on every push (see `.github/workflows/ci.yml`).
 
 ## License
 
