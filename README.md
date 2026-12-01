@@ -1,5 +1,11 @@
 # Thalassa
 
+![Roman mosaic of Thalassa, personification of the sea, from Antioch (Hatay Archaeology Museum)](docs/images/thalassa-mosaic.jpg)
+
+*Thalassa, the Greek personification of the sea — a Roman-period mosaic
+from Antioch, held at the Hatay Archaeology Museum. The project's
+namesake.*
+
 An open attempt to forecast water level at one NOAA tide gauge —
 **Virginia Key, FL (station 8723214)** — and see whether a simple model
 that learns from weather beats NOAA's plain harmonic tide prediction.
