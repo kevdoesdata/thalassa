@@ -2,7 +2,7 @@
 
 ![Roman mosaic of Thalassa, personification of the sea, from Antioch (Hatay Archaeology Museum)](docs/images/thalassa-mosaic.jpg)
 
-*Thalassa, the Greek personification of the sea — a Roman-period mosaic
+*Thalassa, the Greek personification of the sea. A Roman-period mosaic
 from Antioch, held at the Hatay Archaeology Museum. The project's
 namesake.*
 
@@ -56,7 +56,7 @@ pytest
 
 ### In Colab or Kaggle
 
-Open `notebooks/00_pull_data.ipynb` directly in Colab or Kaggle — the
+Open `notebooks/00_pull_data.ipynb` directly in Colab or Kaggle. The
 first cell installs this package from GitHub, so no local setup is
 required.
 
