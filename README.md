@@ -1,6 +1,6 @@
 # Thalassa
 
-An open, honest attempt to forecast water level at one NOAA tide gauge —
+An open attempt to forecast water level at one NOAA tide gauge —
 **Virginia Key, FL (station 8723214)** — and see whether a simple model
 that learns from weather can beat NOAA's plain harmonic tide prediction.
 
