@@ -6,8 +6,8 @@
 from Antioch, held at the Hatay Archaeology Museum. The project's
 namesake.*
 
-An open attempt to forecast water level at one NOAA tide gauge —
-**Virginia Key, FL (station 8723214)** — and see whether a simple model
+An open attempt to forecast water level at one NOAA tide gauge.
+**Virginia Key, FL (station 8723214)** - and see whether a simple model
 that learns from weather beats NOAA's plain harmonic tide prediction.
 
 **This is experimental research, not an official flood warning.**
@@ -19,7 +19,7 @@ Show, in public, over four weeks, whether a simple residual model
 forecasts water level more accurately than NOAA's harmonic prediction
 alone. A negative result gets published too.
 
-The full gated plan — every step, time estimate, and cut order — is in
+The full plan is in
 [`docs/poc-plan.md`](docs/poc-plan.md).
 
 ## Status
