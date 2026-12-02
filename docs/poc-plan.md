@@ -53,10 +53,10 @@ begins.
 | 0 | 0 | Read the two anchor papers in full and write their cards. Compare two or three NOAA gauges on record length, gaps and nearby weather data. | 2–3 h | Station chosen: Virginia Key (8723214), written reason logged. Two paper cards: Venice slot done (HIDRA); future-tide slot pending — anchor paper is paywalled, Kevin is emailing the author for access. |
 | 1 | 1 | Create the public repo on Kevin's own GitHub, with README, disclaimer and an empty what-we-got-wrong log. | 1 h | Repo public, README states goal and limits. |
 | 2 | 1 | Pull gauge observations and NOAA's harmonic predictions for the station. Plot them. Log gaps and datum issues. | 2–3 h | One raw chart and a data-quality note. |
-| 3 | 2 | Compute the baseline: observed minus harmonic prediction, error by lead time. No machine learning yet. | 2 h | First baseline chart published to the repo. |
+| 3 | 2 | Compute the baseline: observed minus harmonic prediction, overall error (NOAA's harmonic series has no issuance timestamp, so lead time is undefined here - see Change Log 2026-12-02). No machine learning yet. | 2 h | First baseline chart published to the repo. |
 | 4 | 2 | Add wind and pressure data. Build the feature table, including the known future tide. | 2–3 h | Feature table with documented sources and gaps. |
 | 5 | 3 | Train the simplest residual model, linear then gradient boosting. Score on a held-out period. | 3 h | Model versus baseline numbers, win or lose, recorded. |
-| 6 | 3 | Break error out by lead time and event severity. List the five worst misses. | 2 h | Scorecard table and worst-miss list. |
+| 6 | 3 | Break error out by lead time (Thalassa's own model has a real issuance time) and event severity. List the five worst misses. | 2 h | Scorecard table and worst-miss list. |
 | 7 | 4 | Schedule a daily job that refreshes data and re-scores. Publish one page and one write-up. | 3–4 h | Page live, job running, write-up published. |
 
 ### Cut order if time runs short
@@ -110,6 +110,8 @@ first.
 
 | Date | Change or approval | Reason | Approved by |
 |---|---|---|---|
+| 2026-12-02 | Step 3: NOAA's harmonic series has no forecast-issuance timestamp, so lead-time error is undefined for it. Baseline now reports overall error (optionally by severity); lead-time breakdown moves to Step 5+, where Thalassa's own model has a real issuance time. | Caught during Step 3 scoring; avoids inventing lead hours that don't exist for a standing harmonic table. | Kevin |
+| 2026-12-02 | Added `docs/research-notes.md`: full HIDRA/Le et al./Cardiff-Yangtze paper cards and gauge-comparison writeup, previously only in chat. | Kept research durable and linked, not scattered in chat history. | Kevin |
 | 2026-12-01 | Repo scaffolding built (PEP 8/517 layout, ruff/black/mypy/pytest, CI, Colab/Kaggle notebook). | Step 1 of the gated plan. | Kevin |
 | 2026-11-30 | Gate 0 gauge comparison done. Virginia Key (8723214) chosen. Venice paper card done (open-access substitute, HIDRA). Future-tide paper card pending — anchor paper paywalled, Kevin emailing the author. | Reading rule requires full first pages, not snippets. | Kevin |
 | 2026-11-30 | V2 plan created. Eight gated steps replace the four-week table in the research notes. | Tighter scope, small steps, human approval at each gate. | Kevin |
