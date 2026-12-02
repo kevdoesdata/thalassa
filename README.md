@@ -19,8 +19,10 @@ Show, in public, over four weeks, whether a simple residual model
 forecasts water level more accurately than NOAA's harmonic prediction
 alone. A negative result gets published too.
 
-The full plan is in
-[`docs/poc-plan.md`](docs/poc-plan.md).
+The full plan is in [`docs/poc-plan.md`](docs/poc-plan.md). The
+research behind it - similar tide-forecasting work from other
+regions, and the gauge comparison - is in
+[`docs/research-notes.md`](docs/research-notes.md).
 
 ## Status
 

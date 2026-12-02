@@ -35,6 +35,8 @@ number of authors, venue, and any recent activity such as new
 versions, citations, or maintained code. A recent, active, multi-author
 line of work signals a live problem. An old, abandoned one signals
 caution. Anything only seen as a snippet stays labelled unverified.
+Full cards and the gauge-comparison writeup live in
+[`research-notes.md`](research-notes.md).
 
 **Scope.** One station, one forecast target, one baseline. Computer
 vision, citizen photos, groundwater and the portfolio website are
